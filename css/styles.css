@@ -139,7 +139,7 @@ p { color: var(--muted); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .age-lang { position: absolute; top: 14px; right: 14px; }
-.age-logo { width: 110px; height: 110px; margin: 0 auto 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(212, 175, 55, .45), 0 0 60px -10px rgba(212, 175, 55, .45); }
+.age-logo { width: min(280px, 80%); height: auto; margin: 0 auto 12px; display: block; filter: drop-shadow(0 0 24px rgba(212, 175, 55, .3)); }
 .age-brand { font-family: var(--serif); font-weight: 700; font-size: 1.9rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-hi); margin: 0; padding-left: .28em; line-height: 1.1; }
 .age-sub { margin: 4px 0 0; font-size: .7rem; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); padding-left: .5em; }
 .age-card h2 { font-family: var(--display); font-style: italic; font-weight: 500; margin: 6px 0 6px; font-size: 1.9rem; }
@@ -157,7 +157,9 @@ p { color: var(--muted); }
 }
 .nav.scrolled { background: rgba(11, 11, 11, .86); backdrop-filter: blur(16px); border-color: var(--line); height: 66px; }
 .nav-brand { display: flex; align-items: center; gap: 12px; color: var(--ink); flex: none; }
-.nav-brand img { width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+.nav-brand .nav-logo { width: auto; height: 74px; filter: drop-shadow(0 0 10px rgba(212, 175, 55, .25)); transition: height .35s var(--ease); }
+.nav.scrolled .nav-logo { height: 58px; }
+@media (max-width: 560px) { .nav-brand .nav-logo { height: 60px; } .nav.scrolled .nav-logo { height: 52px; } }
 .nav-word { display: grid; line-height: 1.05; }
 .nav-word b { font-family: var(--serif); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: 1rem; color: var(--gold-hi); }
 .nav-word small { font-size: .56rem; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
@@ -516,7 +518,7 @@ p { color: var(--muted); }
 /* ---------- footer ---------- */
 .footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding: 70px 0 28px; background: #070707; }
 .foot-grid { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr 1fr; gap: 34px; }
-.foot-brand img { width: 80px; height: 80px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+.foot-brand img { width: 210px; height: auto; }
 .foot-name { margin: 14px 0 0; font-family: var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--ivory); font-size: .9rem; }
 .foot-brand .script { font-size: 1.7rem; margin: 0; }
 .footer h4 { font-family: var(--serif); color: var(--gold); letter-spacing: .2em; text-transform: uppercase; font-size: .74rem; margin: 6px 0 16px; font-weight: 600; }
