@@ -20,8 +20,11 @@ Edit **`js/data/events.js`** → copy the template at the bottom of `ZONA_EVENTS
 - `ZONA_WEEKLY` fills every Thu–Sun that has no special event.
 - Put flyers in `assets/img/`.
 
-## Menus (PDF)
-Put the PDFs in `assets/menus/` and set the paths in **`js/data/menus.js`**. The "View Menu" buttons switch on automatically.
+## Menus & dress code
+The menu boards live in `assets/menus/` — `cocktail-menu`, `shots-menu`, `bottle-service-menu`, `dress-code`
+(each has a full-size `.jpg` and a smaller `-thumb.jpg`). To update one, replace both files with the same names
+(about 1060×1484 for the full image, 560 wide for the thumb). The dress-code rules are also written out as text
+in the `#dress-code` section of `index.html` (Spanish in `js/i18n.js`, keys `dc.*`) — update those too if the rules change.
 
 ## Videos
 Drop `my-video.mp4` + a cover `my-video.jpg` into `assets/reels/`, then add a line at the top of **`js/data/reels.js`**.

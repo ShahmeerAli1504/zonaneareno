@@ -16,7 +16,6 @@
   const WEEKLY = window.ZONA_WEEKLY || [];
   // Promotional flyers live in the events calendar, so flyer videos are kept out of the gallery.
   const REELS = (window.ZONA_REELS || []).filter((r) => (r.tag || "").toLowerCase() !== "flyer");
-  const MENUS = window.ZONA_MENUS || {};
   const ES = window.ZONA_ES || {};
   const UI_ALL = window.ZONA_UI || {};
   const OPEN_DAYS = [4, 5, 6, 0]; // Thu, Fri, Sat, Sun
@@ -214,16 +213,7 @@
     $$(".up-item").forEach((b) => b.addEventListener("click", () => openEvent(items[+b.dataset.i])));
   }
 
-  function renderMenus() {
-    $$(".menu-card").forEach((card) => {
-      const url = MENUS[card.dataset.menu];
-      const btn = $(".menu-btn", card), soon = $(".menu-soon", card);
-      if (url) { btn.href = url; btn.target = "_blank"; btn.rel = "noopener"; btn.classList.remove("disabled"); soon.hidden = true; }
-      else { btn.classList.add("disabled"); btn.setAttribute("aria-disabled", "true"); btn.tabIndex = -1; soon.hidden = false; }
-    });
-  }
-
-  function renderDynamic() { renderNext(); renderWeekend(); renderMonth(); renderList(); renderMenus(); }
+  function renderDynamic() { renderNext(); renderWeekend(); renderMonth(); renderList(); }
 
   $("#calPrev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); renderMonth(); });
   $("#calNext").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); renderMonth(); });
@@ -248,6 +238,7 @@
     if (!open) { if (e.key === "Escape" && links.classList.contains("open")) closeMenu(); return; }
     if (e.key === "Escape") closeModal(open);
     if (open.id === "reelModal") { if (e.key === "ArrowRight") stepReel(1); if (e.key === "ArrowLeft") stepReel(-1); }
+    if (open.id === "menuViewer") { if (e.key === "ArrowRight") stepMv(1); if (e.key === "ArrowLeft") stepMv(-1); }
     if (open.id === "lightbox") { if (e.key === "ArrowRight") stepLb(1); if (e.key === "ArrowLeft") stepLb(-1); }
   });
 
@@ -341,6 +332,25 @@
   figs.forEach((f) => f.addEventListener("click", () => openLb(visibleFigs().indexOf(f))));
   $("#lbPrev").addEventListener("click", () => stepLb(-1));
   $("#lbNext").addEventListener("click", () => stepLb(1));
+
+  /* ---------------- menu viewer (menus + dress code) ---------------- */
+  const MENU_PAGES = [
+    { src: "assets/menus/cocktail-menu.jpg", en: "Cocktail Menu", es: "Menú de Cócteles" },
+    { src: "assets/menus/shots-menu.jpg", en: "Shots Menu", es: "Menú de Shots" },
+    { src: "assets/menus/bottle-service-menu.jpg", en: "Bottle Service Menu", es: "Menú de Servicio de Botella" },
+    { src: "assets/menus/dress-code.jpg", en: "Dress Code & Guest Standards", es: "Código de Vestimenta y Normas" }
+  ];
+  let mvIdx = 0;
+  function openMv(i) {
+    mvIdx = (i + MENU_PAGES.length) % MENU_PAGES.length;
+    const pg = MENU_PAGES[mvIdx], cap = pg[lang] || pg.en;
+    $("#mvImg").src = pg.src; $("#mvImg").alt = "Zona Nea " + cap; $("#mvCap").textContent = cap;
+    const m = $("#menuViewer"); if (m.hidden) openModal(m);
+  }
+  const stepMv = (d) => openMv(mvIdx + d);
+  $$("[data-menu-open]").forEach((b) => b.addEventListener("click", () => openMv(+b.dataset.menuOpen)));
+  $("#mvPrev").addEventListener("click", () => stepMv(-1));
+  $("#mvNext").addEventListener("click", () => stepMv(1));
 
   /* event cards: tap highlights one (phones have no hover) */
   $$(".cat").forEach((c) => c.addEventListener("click", () => $$(".cat").forEach((x) => x.classList.toggle("is-active", x === c))));

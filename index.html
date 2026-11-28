@@ -209,7 +209,7 @@
             <p class="kicker" data-i18n="bs.kicker">Cocktails &amp; Bottle Service</p>
             <h2 class="h2" data-i18n="bs.title">Elevate <span class="foil">Your Night</span></h2>
             <p class="lead" data-i18n="bs.p">Discover our premium selection of spirits, handcrafted cocktails and elevated bottle service. Experience the energy of Zona Nea from one of our VIP sections.</p>
-            <a href="#menus" class="btn btn-gold" data-i18n="bs.cta">Explore Our Bottle Service Menu</a>
+            <a href="#menus" class="btn btn-gold" data-i18n="bs.cta">Explore Our Menus</a>
           </div>
           <aside class="policy reveal" aria-labelledby="policyTitle">
             <p class="policy-kicker" data-i18n="pol.kicker">Please Note</p>
@@ -222,25 +222,44 @@
         <div class="menus" id="menus">
           <div class="sec-head reveal">
             <p class="kicker" data-i18n="menu.kicker">Our Menus</p>
-            <h2 class="h2 h2-sm" data-i18n="menu.title">Cocktail &amp; <span class="foil">Bottle Service Menus</span></h2>
+            <h2 class="h2 h2-sm" data-i18n="menu.title">Cocktails, Shots &amp; <span class="foil">Bottle Service</span></h2>
+            <p class="sec-sub" data-i18n="menu.sub">Tap any menu to view it full size.</p>
           </div>
+
+          <figure class="sign-frame reveal">
+            <img src="assets/img/zona-nea-sign.jpg" alt="Zona Nea Latin Lounge illuminated emerald and gold sign" width="1536" height="1024" loading="lazy" />
+          </figure>
+
           <div class="menu-cards">
-            <article class="menu-card reveal" data-menu="cocktails">
-              <p class="menu-tag" data-i18n="menu.c.tag">Handcrafted</p>
-              <h3 data-i18n="menu.c.title">Signature Cocktails</h3>
-              <p data-i18n="menu.c.text">Signature cocktails, premium spirits and tropical flavors inspired by Latin culture.</p>
-              <a class="btn btn-ghost menu-btn" href="#menus" data-i18n="menu.c.btn">View Cocktail Menu</a>
-              <small class="menu-soon" data-i18n="menu.soon">Full menu coming soon</small>
+            <article class="menu-card reveal">
+              <button type="button" class="menu-frame" data-menu-open="0" aria-label="View the cocktail menu full size">
+                <img src="assets/menus/cocktail-menu-thumb.jpg" alt="Zona Nea cocktail menu" width="560" height="784" loading="lazy" />
+                <span class="menu-zoom" data-i18n="menu.view">View Full Menu</span>
+              </button>
+              <p class="menu-tag" data-i18n="menu.c.tag">Handcrafted · From $15</p>
+              <h3 data-i18n="menu.c.title">Cocktails</h3>
+              <p data-i18n="menu.c.text">Sin Miedo, signature drinks and the classics — tropical flavors inspired by Latin culture.</p>
             </article>
-            <article class="menu-card reveal" data-menu="bottles">
-              <p class="menu-tag" data-i18n="menu.b.tag">Premium</p>
+            <article class="menu-card reveal">
+              <button type="button" class="menu-frame" data-menu-open="1" aria-label="View the shots menu full size">
+                <img src="assets/menus/shots-menu-thumb.jpg" alt="Zona Nea shots menu" width="560" height="784" loading="lazy" />
+                <span class="menu-zoom" data-i18n="menu.view">View Full Menu</span>
+              </button>
+              <p class="menu-tag" data-i18n="menu.s.tag">Featured &amp; Classic · From $7</p>
+              <h3 data-i18n="menu.s.title">Shots &amp; Beer</h3>
+              <p data-i18n="menu.s.text">Featured shots, house favorites, straight liquor, beer, seltzers and more.</p>
+            </article>
+            <article class="menu-card reveal">
+              <button type="button" class="menu-frame" data-menu-open="2" aria-label="View the bottle service menu full size">
+                <img src="assets/menus/bottle-service-menu-thumb.jpg" alt="Zona Nea bottle service menu" width="560" height="784" loading="lazy" />
+                <span class="menu-zoom" data-i18n="menu.view">View Full Menu</span>
+              </button>
+              <p class="menu-tag" data-i18n="menu.b.tag">VIP · 750 ml Bottles</p>
               <h3 data-i18n="menu.b.title">Bottle Service</h3>
-              <p data-i18n="menu.b.text">A curated selection of tequila, whiskey, vodka, rum and champagne, presented at your VIP section.</p>
-              <a class="btn btn-ghost menu-btn" href="#menus" data-i18n="menu.b.btn">View Bottle Service Menu</a>
-              <small class="menu-soon" data-i18n="menu.soon">Full menu coming soon</small>
+              <p data-i18n="menu.b.text">Tequila, mezcal, whiskey, vodka, cognac, rum and aguardiente, presented at your VIP section.</p>
             </article>
           </div>
-          <p class="disclosure reveal" data-i18n="menu.fees"><strong>Pricing &amp; Fees:</strong> All prices are subject to applicable Nevada sales tax. A service charge may be added to bottle service and to certain group tabs; any service charge will be clearly shown on your bill. Menu items, prices and availability are subject to change. Must be 21+ to purchase or consume alcohol. Please drink responsibly.</p>
+          <p class="disclosure reveal" data-i18n="menu.fees"><strong>Pricing &amp; Fees:</strong> Menu prices are cash prices; card payments are subject to taxes and fees. All VIP tables are subject to a 20% service fee. All bottles are 750 ml. Menu items, prices and availability are subject to change. Must be 21+ to purchase or consume alcohol. Please drink responsibly.</p>
         </div>
       </div>
     </section>
@@ -429,6 +448,38 @@
       </div>
     </section>
 
+    <!-- ================= DRESS CODE ================= -->
+    <section class="section dress-sec" id="dress-code">
+      <span class="leaf leaf-sec-r" aria-hidden="true"></span>
+      <div class="wrap dress-grid">
+        <div class="dress-media reveal">
+          <button type="button" class="menu-frame" data-menu-open="3" aria-label="View the dress code full size">
+            <img src="assets/menus/dress-code-thumb.jpg" alt="Zona Nea dress code and guest standards" width="560" height="799" loading="lazy" />
+            <span class="menu-zoom" data-i18n="dc.view">View Full Size</span>
+          </button>
+        </div>
+        <div class="dress-copy reveal">
+          <p class="kicker" data-i18n="dc.kicker">Dress Code</p>
+          <h2 class="h2" data-i18n="dc.title">Dress Code &amp; <span class="foil">Guest Standards</span></h2>
+          <p class="lead" data-i18n="dc.lead">Come dressed to enjoy the Zona Nea experience — clean, stylish and ready for a night out.</p>
+          <ul class="dress-list">
+            <li data-i18n="dc.l1"><b>No excessively baggy attire</b></li>
+            <li data-i18n="dc.l2"><b>No masks or face-concealing attire</b></li>
+            <li data-i18n="dc.l3"><b>No oversized jackets</b></li>
+            <li data-i18n="dc.l4"><b>No athletic attire</b><span>Including gym wear, sweatpants, joggers or track pants.</span></li>
+            <li data-i18n="dc.l5"><b>No backpacks allowed</b></li>
+            <li data-i18n="dc.l6"><b>No outside food or drinks</b></li>
+            <li data-i18n="dc.l7"><b>No prohibited items</b><span>Including guns, knives, tasers or illegal drugs. Possession will result in denied entry or removal.</span></li>
+          </ul>
+          <div class="dress-note">
+            <h3 data-i18n="dc.hyg.t">Hygiene Matters</h3>
+            <p data-i18n="dc.hyg.p">Please arrive with clean clothing and good personal hygiene. Strong, unpleasant odors may result in denied entry.</p>
+          </div>
+          <p class="fine" data-i18n="dc.fine">Management reserves the right to deny entry to guests who do not meet these standards. Please respect our door and security staff.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= VISIT US ================= -->
     <section class="section visit-sec" id="visit">
       <div class="wrap visit-grid">
@@ -447,7 +498,7 @@
             <div><dt data-i18n="d.sun">Sunday</dt><dd data-i18n="d.open">Open</dd></div>
             <div class="closed"><dt data-i18n="d.mw">Monday – Wednesday</dt><dd data-i18n="d.private">Private events only</dd></div>
           </dl>
-          <p class="fine" data-i18n="vs.fine">Hours vary by event — please see the events calendar. 21+ with valid ID. Upscale attire recommended.</p>
+          <p class="fine" data-i18n="vs.fine">Hours vary by event — please see the events calendar. 21+ with valid ID. Please review our <a href="#dress-code">dress code</a> before you arrive.</p>
           <div class="hero-actions">
             <a class="btn btn-ghost" href="https://www.google.com/maps/dir//434+N+Virginia+St,+Reno,+NV+89501" target="_blank" rel="noopener" data-i18n="vs.dir">Get Directions</a>
             <a class="btn btn-ghost" href="#request" data-i18n="cta.request">Request an Event</a>
@@ -473,6 +524,8 @@
         <a href="#bottle-service" data-i18n="nav.bottle">Cocktails &amp; Bottle Service</a>
         <a href="#private-events" data-i18n="nav.private">Private Events &amp; Venue Rentals</a>
         <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="#menus" data-i18n="ft.menus">Menus</a>
+        <a href="#dress-code" data-i18n="ft.dress">Dress Code</a>
       </div>
       <div>
         <h4 data-i18n="ft.follow">Follow</h4>
@@ -519,9 +572,18 @@
     <button class="reel-nav next" id="lbNext" aria-label="Next photo">›</button>
   </div>
 
+  <div class="modal" id="menuViewer" role="dialog" aria-modal="true" aria-label="Menu viewer" hidden>
+    <button class="modal-x" data-close aria-label="Close">&times;</button>
+    <button class="reel-nav prev" id="mvPrev" aria-label="Previous menu">‹</button>
+    <figure class="mv-figure">
+      <img id="mvImg" alt="" />
+      <figcaption id="mvCap"></figcaption>
+    </figure>
+    <button class="reel-nav next" id="mvNext" aria-label="Next menu">›</button>
+  </div>
+
   <script src="js/data/events.js"></script>
   <script src="js/data/reels.js"></script>
-  <script src="js/data/menus.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
