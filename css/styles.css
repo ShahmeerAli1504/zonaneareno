@@ -382,6 +382,15 @@ p { color: var(--muted); }
 .menu-tag { margin: 22px 0 0; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
 .menu-card h3 { font-family: var(--display); font-weight: 600; font-size: 2rem; margin: 6px 0 8px; }
 .menu-card p:not(.menu-tag) { margin: 0; padding: 0 6px; }
+/* menus are click-to-open: compact cards, the boards open in the viewer */
+.menu-card { padding: 34px 22px 30px; }
+.menu-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(212, 175, 55, .6); box-shadow: 0 0 0 5px rgba(11, 11, 11, .9), 0 0 0 6px rgba(212, 175, 55, .25); color: var(--gold-hi); }
+.menu-icon svg { width: 28px; height: 28px; stroke-width: 1.4; }
+.menu-card .menu-tag { margin-top: 18px; }
+.menu-card p:not(.menu-tag) { margin-bottom: 24px; }
+.menu-open { margin-top: auto; }
+.dress-grid.dress-solo { grid-template-columns: 1fr; max-width: 860px; }
+.dress-open { margin: 0 0 18px; }
 /* classic gilded frame around each menu / dress-code board */
 .menu-frame { position: relative; display: block; width: 100%; padding: 10px; border: 0; cursor: zoom-in; background: var(--gold-grad-x); box-shadow: 0 0 0 1px rgba(11, 11, 11, .9) inset, 0 24px 50px -24px rgba(0, 0, 0, .9), 0 0 40px -18px rgba(212, 175, 55, .55); transition: transform .5s var(--ease), box-shadow .5s; }
 .menu-frame::after { content: ""; position: absolute; inset: 10px; box-shadow: 0 0 0 1px rgba(11, 11, 11, .85), 0 0 0 4px rgba(255, 241, 204, .25); pointer-events: none; }
