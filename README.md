@@ -31,8 +31,13 @@ Drop `my-video.mp4` + a cover `my-video.jpg` into `assets/reels/`, then add a li
 Videos tagged `Flyer` are kept out of the gallery. Keep videos under ~8 MB (720p or 540p H.264).
 
 ## Gallery photos
-Add the image to `assets/img/` and copy a `<figure>` inside `#gallery-grid` in `index.html`
-(`data-cat` = `nights` or `venue`).
+The gallery is a one-row slider (tabs: All · The Nights · The Venue · In Motion).
+Add the image to `assets/img/` and copy a `<figure class="gal-item">` inside `#gallery-grid` in `index.html`
+(`data-cat` = `nights` or `venue`). Videos from `js/data/reels.js` are mixed in automatically under In Motion.
+
+## Tropical leaves
+`assets/img/leaf-monstera.webp`, `leaf-kentia.webp`, `leaf-bird-of-paradise.webp`, `leaf-areca.webp`
+(transparent, stem in the bottom-left corner). Use `<span class="leaf lf-monstera …">`; add `flip` to mirror.
 
 ## Spanish text
 English copy lives in `index.html`; the Spanish for every `data-i18n` key is in **`js/i18n.js`**.

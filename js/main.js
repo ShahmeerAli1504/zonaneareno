@@ -276,18 +276,21 @@
     openModal($("#eventModal"));
   }
 
-  /* ---------------- reels ---------------- */
-  const reelGrid = $("#reelGrid");
+  /* ---------------- reels (mixed into the gallery slider as "In Motion") ---------------- */
+  const galTrack = $("#gallery-grid");
   const canHover = window.matchMedia("(hover: hover)").matches;
-  reelGrid.innerHTML = REELS.map((r, i) => `
-    <button class="reel reveal" data-i="${i}" aria-label="Play video: ${esc(r.title)}">
+  const reelHTML = (r, i) => `
+    <button class="gal-item reel" type="button" data-cat="motion" data-i="${i}" aria-label="Play video: ${esc(r.title)}">
       <img src="${esc(r.poster)}" alt="" loading="lazy" />
       ${canHover ? `<video muted loop playsinline preload="none" data-src="${esc(r.src)}"></video>` : ""}
       <span class="reel-play" aria-hidden="true"></span>
       <div class="reel-info">${r.tag ? `<small>${esc(r.tag)}</small>` : ""}<h3>${esc(r.title)}</h3><p>${esc(r.caption || "")}</p></div>
-    </button>`).join("");
-  $$(".reel", reelGrid).forEach((card) => {
-    watch(card);
+    </button>`;
+  // interleave: photo, video, photo, video… then any remaining items
+  const photoFigs = $$("figure.gal-item", galTrack);
+  photoFigs.forEach((f, i) => { if (REELS[i]) f.insertAdjacentHTML("afterend", reelHTML(REELS[i], i)); });
+  REELS.slice(photoFigs.length).forEach((r, j) => galTrack.insertAdjacentHTML("beforeend", reelHTML(r, photoFigs.length + j)));
+  $$(".reel", galTrack).forEach((card) => {
     const v = $("video", card);
     if (v) {
       card.addEventListener("mouseenter", () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => card.classList.add("playing")).catch(() => {}); });
@@ -313,12 +316,49 @@
   $("#reelNext").addEventListener("click", () => stepReel(1));
   rv.addEventListener("ended", () => stepReel(1));
 
-  /* ---------------- gallery ---------------- */
-  const figs = $$("#gallery-grid figure");
+  /* ---------------- gallery slider ---------------- */
+  const figs = $$("figure.gal-item", galTrack);
+  const galPrev = $("#galPrev"), galNext = $("#galNext"), galBar = $("#galProgress");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visibleSlides = () => $$(".gal-item", galTrack).filter((x) => !x.classList.contains("hide"));
+  const slideStep = () => { const s = visibleSlides()[0]; return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(galTrack).columnGap || 0) : galTrack.clientWidth; };
+  const atEnd = () => galTrack.scrollLeft + galTrack.clientWidth >= galTrack.scrollWidth - 4;
+  function galUpdate() {
+    const max = galTrack.scrollWidth - galTrack.clientWidth;
+    galPrev.disabled = galTrack.scrollLeft <= 4;
+    galNext.disabled = max <= 4 || atEnd();
+    const w = galTrack.scrollWidth ? galTrack.clientWidth / galTrack.scrollWidth : 1;
+    galBar.style.width = Math.min(100, w * 100) + "%";
+    galBar.style.left = (max > 0 ? (galTrack.scrollLeft / max) * (1 - w) * 100 : 0) + "%";
+  }
+  let lastTouch = 0;
+  const galGo = (d, user) => {
+    if (user) lastTouch = Date.now();
+    if (d > 0 && atEnd()) galTrack.scrollTo({ left: 0 });
+    else galTrack.scrollBy({ left: d * slideStep() });
+  };
+  galPrev.addEventListener("click", () => galGo(-1, true));
+  galNext.addEventListener("click", () => galGo(1, true));
+  galTrack.addEventListener("scroll", galUpdate, { passive: true });
+  ["pointerdown", "wheel", "touchstart"].forEach((ev) => galTrack.addEventListener(ev, () => { lastTouch = Date.now(); }, { passive: true }));
+  window.addEventListener("resize", galUpdate);
   $$("#galFilters .chip").forEach((c) => c.addEventListener("click", () => {
     $$("#galFilters .chip").forEach((x) => x.classList.toggle("on", x === c));
-    figs.forEach((f) => f.classList.toggle("hide", c.dataset.f !== "all" && f.dataset.cat !== c.dataset.f));
+    $$(".gal-item", galTrack).forEach((f) => f.classList.toggle("hide", c.dataset.f !== "all" && f.dataset.cat !== c.dataset.f));
+    galTrack.scrollTo({ left: 0, behavior: "auto" });
+    lastTouch = Date.now();
+    galUpdate();
   }));
+  galUpdate();
+  // gentle auto-advance while the slider is on screen; pauses on hover and after any interaction
+  let galHover = false, galInView = false;
+  galTrack.addEventListener("mouseenter", () => { galHover = true; });
+  galTrack.addEventListener("mouseleave", () => { galHover = false; });
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { galInView = es[0].isIntersecting; }, { threshold: .4 }).observe(galTrack);
+  if (!reduceMotion) setInterval(() => {
+    if (galInView && !galHover && !document.hidden && Date.now() - lastTouch > 9000 && !$("#reelModal:not([hidden]), #lightbox:not([hidden])")) galGo(1);
+  }, 4500);
+
   let lbIdx = 0;
   const visibleFigs = () => figs.filter((f) => !f.classList.contains("hide"));
   function openLb(i) {

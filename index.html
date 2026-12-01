@@ -72,17 +72,21 @@
     <section class="hero">
       <div class="hero-marble" aria-hidden="true"></div>
       <div class="hero-shade"></div>
-      <span class="leaf leaf-hero-l" aria-hidden="true"></span>
-      <span class="leaf leaf-hero-l2" aria-hidden="true"></span>
-      <span class="leaf leaf-hero-r" aria-hidden="true"></span>
+      <!-- luxury tropical jungle: Kentia · Monstera · Bird of Paradise · Areca -->
+      <span class="leaf lf-kentia lh-kentia-l" aria-hidden="true"></span>
+      <span class="leaf lf-bop lh-bop-l" aria-hidden="true"></span>
+      <span class="leaf lf-monstera lh-monstera-l" aria-hidden="true"></span>
+      <span class="leaf lf-areca lh-areca-r flip" aria-hidden="true"></span>
+      <span class="leaf lf-bop lh-bop-r flip" aria-hidden="true"></span>
+      <span class="leaf lf-monstera lh-monstera-r flip" aria-hidden="true"></span>
       <div class="hero-inner">
         <p class="eyebrow" data-i18n="hero.eyebrow">Downtown Reno · 21+ · Thursday – Sunday</p>
         <span class="rule rule-lux" aria-hidden="true"><i></i></span>
         <h1 class="hero-title">
-          <span class="gold-3d">Zona Nea</span>
+          <span class="gold-3d" data-text="Zona Nea">Zona Nea</span>
           <span class="hero-lounge">Latin Lounge</span>
         </h1>
-        <p class="script hero-casa"><span class="gold-script">La Casa del Perreo</span></p>
+        <p class="script hero-casa"><span class="gold-script" data-text="La Casa del Perreo">La Casa del Perreo</span></p>
         <svg class="swoosh" viewBox="0 0 400 24" aria-hidden="true"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#f1cd6a" stop-opacity="0"/><stop offset=".5" stop-color="#fff6cf"/><stop offset="1" stop-color="#f1cd6a" stop-opacity="0"/></linearGradient></defs><path d="M10 18 Q200 -4 390 18 Q200 6 10 18Z" fill="url(#sw)"/></svg>
         <p class="hero-claim" data-i18n="hero.claim">Beyond Nightlife. An Experience.</p>
         <p class="hero-tag" data-i18n="hero.tag">Latin rhythms. Signature cocktails. Premium bottle service. Unforgettable nights.</p>
@@ -109,7 +113,7 @@
 
     <!-- ================= THE EXPERIENCE ================= -->
     <section class="section experience" id="experience">
-      <span class="leaf leaf-sec-r" aria-hidden="true"></span>
+      <span class="leaf lf-monstera leaf-sec-r flip" aria-hidden="true"></span>
       <div class="wrap about-grid">
         <div class="about-media reveal">
           <figure class="frame-gold">
@@ -199,7 +203,7 @@
     <!-- ================= COCKTAILS & BOTTLE SERVICE ================= -->
     <section class="section bottle-sec" id="bottle-service">
       <div class="bottle-bg" style="background-image:url('assets/img/light-show.jpg')"></div>
-      <span class="leaf leaf-sec-l" aria-hidden="true"></span>
+      <span class="leaf lf-kentia leaf-sec-l" aria-hidden="true"></span>
       <div class="wrap">
         <div class="bottle-grid">
           <div class="bottle-copy reveal">
@@ -263,7 +267,7 @@
 
     <!-- ================= PRIVATE EVENTS & VENUE RENTALS ================= -->
     <section class="section private-sec" id="private-events">
-      <span class="leaf leaf-sec-r" aria-hidden="true"></span>
+      <span class="leaf lf-bop leaf-sec-r flip" aria-hidden="true"></span>
       <div class="wrap">
         <div class="sec-head reveal">
           <p class="kicker" data-i18n="pe.kicker">Private Events &amp; Venue Rentals</p>
@@ -327,23 +331,28 @@
           <button class="chip on" data-f="all" data-i18n="gal.all">All</button>
           <button class="chip" data-f="nights" data-i18n="gal.nights">The Nights</button>
           <button class="chip" data-f="venue" data-i18n="gal.venue">The Venue</button>
+          <button class="chip" data-f="motion" data-i18n="gal.reels">In Motion</button>
         </div>
-        <div class="masonry" id="gallery-grid">
-          <figure data-cat="nights"><img src="assets/img/full-house.jpg" alt="A full dance floor at Zona Nea" loading="lazy" /></figure>
-          <figure data-cat="venue"><img src="assets/img/entrance.jpg" alt="Zona Nea marquee entrance" loading="lazy" /></figure>
-          <figure data-cat="nights"><img src="assets/img/dj-live.jpg" alt="DJ mixing live in the booth" loading="lazy" /></figure>
-          <figure data-cat="nights"><img src="assets/img/crowd-hands.jpg" alt="Guests with hands up on the dance floor" loading="lazy" /></figure>
-          <figure data-cat="venue"><img src="assets/img/disco-ball.jpg" alt="Disco ball over the Zona Nea dance floor" loading="lazy" /></figure>
-          <figure data-cat="nights"><img src="assets/img/crowd-night.jpg" alt="A packed night under the club lights" loading="lazy" /></figure>
-          <figure data-cat="venue"><img src="assets/img/light-show.jpg" alt="Light show over the crowd" loading="lazy" /></figure>
-          <figure data-cat="venue"><img src="assets/img/decks.jpg" alt="DJ decks glowing in the booth" loading="lazy" /></figure>
+        <!-- One-row slider. Photos: add a <figure class="gal-item"> below (data-cat = nights or venue).
+             Videos come from js/data/reels.js and are mixed in automatically (In Motion). -->
+        <div class="gal-slider reveal">
+          <button class="gal-arrow prev" id="galPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="gal-track" id="gallery-grid">
+          <figure class="gal-item" data-cat="nights"><img src="assets/img/full-house.jpg" alt="A full dance floor at Zona Nea" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="venue"><img src="assets/img/entrance.jpg" alt="Zona Nea marquee entrance" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="nights"><img src="assets/img/dj-live.jpg" alt="DJ mixing live in the booth" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="nights"><img src="assets/img/crowd-hands.jpg" alt="Guests with hands up on the dance floor" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="venue"><img src="assets/img/disco-ball.jpg" alt="Disco ball over the Zona Nea dance floor" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="nights"><img src="assets/img/crowd-night.jpg" alt="A packed night under the club lights" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="venue"><img src="assets/img/light-show.jpg" alt="Light show over the crowd" loading="lazy" /></figure>
+          <figure class="gal-item" data-cat="venue"><img src="assets/img/decks.jpg" alt="DJ decks glowing in the booth" loading="lazy" /></figure>
         </div>
-
-        <div class="reels-head reveal">
-          <h3 data-i18n="gal.reels">In Motion</h3>
-          <span data-i18n="gal.reelsSub">Tap any video to watch with sound.</span>
+          <button class="gal-arrow next" id="galNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="reels" id="reelGrid"></div>
+        <div class="gal-foot">
+          <div class="gal-bar" aria-hidden="true"><span id="galProgress"></span></div>
+          <span class="gal-hint" data-i18n="gal.reelsSub">Tap any video to watch with sound.</span>
+        </div>
         <div class="center reveal">
           <a class="btn btn-ghost" href="https://www.instagram.com/zonaneareno/" target="_blank" rel="noopener">Instagram · @zonaneareno</a>
           <a class="btn btn-ghost" href="https://www.tiktok.com/@zonanea.reno" target="_blank" rel="noopener">TikTok · @zonanea.reno</a>
@@ -353,7 +362,7 @@
 
     <!-- ================= EVENT INQUIRY ================= -->
     <section class="section contact-sec" id="request">
-      <span class="leaf leaf-sec-l" aria-hidden="true"></span>
+      <span class="leaf lf-areca leaf-sec-l" aria-hidden="true"></span>
       <div class="wrap contact-grid">
         <div class="contact-copy reveal">
           <p class="kicker" data-i18n="rq.kicker">Event Inquiries</p>
@@ -447,7 +456,7 @@
 
     <!-- ================= DRESS CODE ================= -->
     <section class="section dress-sec" id="dress-code">
-      <span class="leaf leaf-sec-r" aria-hidden="true"></span>
+      <span class="leaf lf-monstera leaf-sec-r flip" aria-hidden="true"></span>
       <div class="wrap dress-grid">
         <div class="dress-media reveal">
           <button type="button" class="menu-frame" data-menu-open="3" aria-label="View the dress code full size">
@@ -507,7 +516,7 @@
 
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <span class="leaf leaf-foot" aria-hidden="true"></span>
+    <span class="leaf lf-kentia leaf-foot flip" aria-hidden="true"></span>
     <div class="wrap foot-grid">
       <div class="foot-brand">
         <img src="assets/img/logo-wide-sm.webp" alt="Zona Nea Latin Lounge" width="480" height="253" loading="lazy" />
