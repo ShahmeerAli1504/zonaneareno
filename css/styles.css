@@ -55,19 +55,6 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round
 .section { position: relative; padding: clamp(80px, 11vw, 140px) 0; overflow: hidden; }
 .center { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
 
-/* ---------- palm accents ---------- */
-.palm {
-  position: absolute; pointer-events: none; z-index: 0;
-  width: 520px; aspect-ratio: 1; background: url("../assets/img/leaf-kentia.webp") center / contain no-repeat;
-  opacity: .1;
-}
-.palm-sec-r { right: -200px; top: -40px; transform: scaleX(-1) rotate(10deg); }
-.palm-sec-l { left: -220px; bottom: -80px; transform: rotate(-12deg); }
-.palm-foot { right: -160px; bottom: -200px; width: 420px; opacity: .08; }
-.palm-tl { left: -90px; top: -90px; transform: rotate(90deg); opacity: .5; }
-.palm-br { right: -80px; bottom: -80px; transform: scaleX(-1); opacity: .5; background-image: url("../assets/img/leaf-monstera.webp"); }
-@keyframes sway { 50% { rotate: 3deg; } }
-
 /* ---------- type ---------- */
 .foil {
   background: var(--gold-grad-x);
@@ -252,27 +239,20 @@ p { color: var(--muted); }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 2px; height: 8px; margin-left: -1px; background: var(--gold-hi); animation: cue 2s infinite; }
 @keyframes cue { 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
 
-/* realistic tropical jungle leaves (rendered with baked 3D light, transparent WebP)
-   Each image has its stem in the bottom-left corner. The image is painted on ::before so
-   right-side leaves can be mirrored (.flip) while the element itself sways from the stem. */
-.leaf { position: absolute; pointer-events: none; z-index: 1; aspect-ratio: 1; transform-origin: 5% 95%; }
-.leaf::before { content: ""; position: absolute; inset: 0; background: var(--leaf, url("../assets/img/leaf-monstera.webp")) center / contain no-repeat; }
-.leaf.flip { transform-origin: 95% 95%; }
-.leaf.flip::before { transform: scaleX(-1); }
-.lf-monstera { --leaf: url("../assets/img/leaf-monstera.webp"); }
-.lf-kentia { --leaf: url("../assets/img/leaf-kentia.webp"); }
-.lf-bop { --leaf: url("../assets/img/leaf-bird-of-paradise.webp"); }
-.lf-areca { --leaf: url("../assets/img/leaf-areca.webp"); }
-.lh-kentia-l { width: clamp(380px, 40vw, 720px); left: clamp(-300px, -15vw, -120px); top: -9%; transform: rotate(4deg); animation: leaf-sway 12s ease-in-out infinite; filter: brightness(.78); }
-.lh-bop-l { width: clamp(300px, 30vw, 540px); left: clamp(-90px, -3vw, -30px); bottom: 12%; transform: rotate(-30deg); animation: leaf-sway 15s ease-in-out -4s infinite reverse; filter: brightness(.7); }
-.lh-monstera-l { width: clamp(240px, 24vw, 430px); left: clamp(-150px, -7vw, -50px); bottom: -5%; transform: rotate(-14deg); animation: leaf-sway 10s ease-in-out -2s infinite; z-index: 2; }
-.lh-areca-r { width: clamp(360px, 36vw, 660px); right: calc(clamp(-330px, -18vw, -140px) + .92 * clamp(360px, 36vw, 660px)); top: -12%; transform: rotate(8deg); animation: leaf-sway 13s ease-in-out -6s infinite reverse; filter: brightness(.82); }
-.lh-bop-r { width: clamp(300px, 30vw, 540px); right: calc(clamp(-150px, -7vw, -60px) + .96 * clamp(300px, 30vw, 540px)); bottom: 2%; transform: rotate(30deg); animation: leaf-sway 14s ease-in-out -3s infinite; filter: brightness(.72); }
-.lh-monstera-r { width: clamp(240px, 24vw, 430px); right: calc(clamp(-160px, -8vw, -60px) + .92 * clamp(240px, 24vw, 430px)); bottom: -11%; transform: rotate(18deg); animation: leaf-sway 11s ease-in-out -5s infinite reverse; z-index: 2; }
-@keyframes leaf-sway { 50% { rotate: 2.5deg; } }
-.leaf-sec-r { width: 460px; right: -150px; top: -70px; transform: rotate(-12deg); opacity: .34; z-index: 0; animation: leaf-sway 14s ease-in-out infinite; }
-.leaf-sec-l { width: 460px; left: -170px; bottom: -110px; transform: rotate(-6deg); opacity: .32; z-index: 0; animation: leaf-sway 16s ease-in-out infinite reverse; }
-.leaf-foot { width: 380px; right: -110px; bottom: -150px; opacity: .26; z-index: 0; }
+/* luxury tropical jungle — leaf clusters cut from the client's mockup (transparent WebP) */
+.jungle { position: absolute; pointer-events: none; z-index: 1; background: center / contain no-repeat; }
+.jungle-l { --ar: 704 / 1344; background-image: url("../assets/img/jungle-left.webp"); background-position: left top; transform-origin: 0% 100%; }
+.jungle-r { --ar: 920 / 1344; background-image: url("../assets/img/jungle-right.webp"); background-position: right bottom; transform-origin: 100% 100%; }
+.hero .jungle { top: 0; height: calc(100% - 2px); aspect-ratio: var(--ar); max-width: 48%; }
+.hero .jungle-l { left: -6px; animation: jungle-sway 11s ease-in-out infinite; }
+.hero .jungle-r { right: -6px; animation: jungle-sway 13s ease-in-out -4s infinite reverse; }
+@keyframes jungle-sway { 0%, 100% { rotate: 0deg; scale: 1.02; } 50% { rotate: .9deg; scale: 1.035; } }
+.jsec-l, .jsec-r, .jsec-foot { height: 560px; aspect-ratio: var(--ar); opacity: .22; z-index: 0; animation: jungle-sway 15s ease-in-out infinite; }
+.jsec-r { right: -120px; top: -40px; }
+.jsec-l { left: -110px; bottom: -60px; }
+.jsec-foot { right: -30px; bottom: -80px; height: 420px; opacity: .28; }
+.jgate-l { left: 0; top: 0; height: 75%; aspect-ratio: var(--ar); opacity: .7; }
+.jgate-r { right: 0; bottom: 0; height: 75%; aspect-ratio: var(--ar); opacity: .7; }
 
 /* ---------- ticker ---------- */
 .ticker { overflow: hidden; border-block: 1px solid var(--line); background: linear-gradient(90deg, var(--deep), #0c2a21, var(--deep)); padding: 15px 0; }
@@ -618,7 +598,7 @@ body.lang-swap [data-i18n] { opacity: 0; }
     background: rgba(11, 11, 11, .97); backdrop-filter: blur(14px); overflow-y: auto;
     opacity: 0; pointer-events: none; transition: opacity .4s;
   }
-  .nav-links::before { content: ""; position: absolute; right: -140px; bottom: -120px; width: 440px; aspect-ratio: 1; background: url("../assets/img/leaf-monstera.webp") center / contain no-repeat; opacity: .35; transform: scaleX(-1) rotate(10deg); pointer-events: none; }
+  .nav-links::before { content: ""; position: absolute; right: -140px; bottom: -120px; width: 440px; aspect-ratio: 1; background: url("../assets/img/jungle-right.webp") right bottom / contain no-repeat; opacity: .45; pointer-events: none; }
   .nav-links.open { opacity: 1; pointer-events: auto; }
   .nav-links a:not(.btn) { font-family: var(--display); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
   .nav-links .nav-cta { margin-top: 10px; padding: 15px 30px; font-size: .78rem; }
@@ -640,7 +620,6 @@ body.lang-swap [data-i18n] { opacity: 0; }
   .cal-nav h3 { min-width: 0; font-size: 1.3rem; }
   .menu-cards { grid-template-columns: 1fr; max-width: 440px; }
   .dress-grid { grid-template-columns: 1fr; }
-  .palm { width: 340px; }
   .hero-actions-lux { flex-direction: column; align-items: center; }
   .hero-actions-lux .btn { width: min(460px, 100%); }
 }
@@ -656,14 +635,12 @@ body.lang-swap [data-i18n] { opacity: 0; }
   .eyebrow { font-size: .6rem; letter-spacing: .2em; }
   .hero-lounge { letter-spacing: .5em; padding-left: .5em; }
   .hero-tag { letter-spacing: .12em; }
-  /* phone: four corner accents, kept clear of the copy */
-  .lh-bop-l, .lh-monstera-r { display: none; }
-  .lh-kentia-l { width: 300px; left: -150px; top: -3%; }
-  .lh-areca-r { width: 300px; right: -120px; top: 1%; transform: rotate(14deg); }
-  .lh-monstera-l { width: 230px; left: -95px; bottom: -5%; }
-  .lh-bop-r { width: 270px; right: -95px; bottom: -3%; transform: rotate(16deg); }
+  /* phone: one cluster per corner, clear of the copy */
+  .hero .jungle { height: 44%; max-width: 62%; }
+  .hero .jungle-l { top: 0; left: -26%; }
+  .hero .jungle-r { top: auto; bottom: 0; right: -24%; }
+  .jsec-l, .jsec-r { height: 380px; }
   .hero { padding-top: 100px; }
-  .leaf-sec-r, .leaf-sec-l { width: 300px; }
   .hero-tag { letter-spacing: .1em; }
   .features { grid-template-columns: 1fr; }
   .weekend { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -697,7 +674,6 @@ body.lang-swap [data-i18n] { opacity: 0; }
   .float-cta { left: 16px; right: 16px; bottom: 14px; justify-content: center; }
   .age-card { padding: 54px 22px 26px; }
   .policy, .menu-card, .cat { padding-inline: 22px; }
-  .palm { width: 260px; }
   .footer { padding-bottom: 90px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -714,9 +690,9 @@ body.lang-swap [data-i18n] { opacity: 0; }
 }
 .cat .btn { letter-spacing: .14em; }
 
-/* tablet: keep the lower jungle leaves at the edges */
+/* tablet: slimmer jungle so the copy stays clear */
 @media (max-width: 1020px) and (min-width: 561px) {
-  .lh-bop-r { width: 280px; right: -50px; bottom: 6%; transform: rotate(20deg); }
-  .lh-bop-l { width: 280px; left: -60px; bottom: 14%; }
-  .lh-monstera-r { right: -60px; }
+  .hero .jungle { height: 78%; max-width: 40%; }
+  .hero .jungle-l { left: -10%; }
+  .hero .jungle-r { top: auto; bottom: 0; right: -8%; }
 }

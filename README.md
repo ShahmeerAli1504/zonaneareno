@@ -36,11 +36,8 @@ Add the image to `assets/img/` and copy a `<figure class="gal-item">` inside `#g
 (`data-cat` = `nights` or `venue`). Videos from `js/data/reels.js` are mixed in automatically under In Motion.
 
 ## Tropical leaves
-`assets/img/leaf-monstera.webp`, `leaf-kentia.webp`, `leaf-bird-of-paradise.webp`, `leaf-areca.webp`
-(transparent, stem in the bottom-left corner). Use `<span class="leaf lf-monstera …">`; add `flip` to mirror.
-
-## Spanish text
-English copy lives in `index.html`; the Spanish for every `data-i18n` key is in **`js/i18n.js`**.
+`assets/img/jungle-left.webp` and `jungle-right.webp` — leaf clusters cut from the client's approved mockup
+(transparent). Used by `<span class="jungle jungle-l|jungle-r …">` in the hero, sections and age gate.
 
 ---
 Website by [Nexora Digital](https://www.nexoradigital.live)
