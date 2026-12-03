@@ -35,9 +35,12 @@ The gallery is a one-row slider (tabs: All · The Nights · The Venue · In Moti
 Add the image to `assets/img/` and copy a `<figure class="gal-item">` inside `#gallery-grid` in `index.html`
 (`data-cat` = `nights` or `venue`). Videos from `js/data/reels.js` are mixed in automatically under In Motion.
 
-## Tropical leaves
-`assets/img/jungle-left.webp` and `jungle-right.webp` — leaf clusters cut from the client's approved mockup
-(transparent). Used by `<span class="jungle jungle-l|jungle-r …">` in the hero, sections and age gate.
+## Tropical leaves & hero background
+- Hero + age gate background: `assets/img/jungle-bg-desktop.webp` (landscape) and `jungle-bg-mobile.webp` (portrait, used on phones / tall screens) —
+  the client's mixed-tropical artwork (Monstera, Kentia & Areca palms, Bird of Paradise) on black-and-gold marble.
+- `assets/img/jungle-left.webp` / `jungle-right.webp` — transparent leaf clusters cut from that artwork, used by
+  `<span class="jungle jungle-l|jungle-r …">` in the sections and the mobile menu.
 
----
-Website by [Nexora Digital](https://www.nexoradigital.live)
+## Logo
+The entry-screen logo is an inline SVG (`assets/img/logo-zona-nea.svg`, copied inline into `index.html`) so it stays sharp at any zoom.
+Letters and "Latin Lounge" are vector; the palms/flourishes are `assets/img/logo-art.webp`.

@@ -115,8 +115,8 @@ p { color: var(--muted); }
 /* ---------- age gate ---------- */
 .age-gate {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; overflow: hidden;
-  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(16, 46, 37, .9), rgba(11, 11, 11, .98) 75%);
-  backdrop-filter: blur(12px); animation: fade .6s both;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(7, 7, 7, .55), rgba(7, 7, 7, .1) 80%), #070707 url("../assets/img/jungle-bg-desktop.webp") center / cover no-repeat;
+  animation: fade .6s both;
 }
 .age-card {
   position: relative; text-align: center; max-width: 460px; width: 100%; padding: 46px 32px 32px;
@@ -126,7 +126,10 @@ p { color: var(--muted); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .age-lang { position: absolute; top: 14px; right: 14px; }
-.age-logo { width: min(280px, 80%); height: auto; margin: 0 auto 12px; display: block; filter: drop-shadow(0 0 24px rgba(212, 175, 55, .3)); }
+@media (max-aspect-ratio: 1/1) { .age-gate { background-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(7, 7, 7, .55), rgba(7, 7, 7, .1) 80%), url("../assets/img/jungle-bg-mobile.webp"); } }
+.age-gate > .jungle { display: none; }
+/* vector logo (inline SVG) — stays sharp at any size or zoom; no CSS filter, which would rasterize it */
+.age-logo { width: min(340px, 92%); height: auto; aspect-ratio: 1280 / 600; margin: 0 auto 12px; display: block; overflow: visible; }
 .age-brand { font-family: var(--serif); font-weight: 700; font-size: 1.9rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-hi); margin: 0; padding-left: .28em; line-height: 1.1; }
 .age-sub { margin: 4px 0 0; font-size: .7rem; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); padding-left: .5em; }
 .age-card h2 { font-family: var(--display); font-style: italic; font-weight: 500; margin: 6px 0 6px; font-size: 1.9rem; }
@@ -169,9 +172,12 @@ p { color: var(--muted); }
 
 /* ---------- hero: black marble, glossy palms, shiny gold ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 120px 20px 90px; background: var(--onyx); }
-.hero-marble { position: absolute; inset: 0; background: url("../assets/img/marble-gold.jpg") center / cover no-repeat; animation: marble-drift 40s ease-in-out infinite alternate; }
-@keyframes marble-drift { to { transform: scale(1.06) translate(-1%, -1%); } }
-.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 48%, rgba(11, 11, 11, .72), rgba(11, 11, 11, .25) 70%, rgba(11, 11, 11, .1)), linear-gradient(180deg, rgba(11, 11, 11, .5), transparent 22%, transparent 78%, var(--bg)); }
+.hero-marble { position: absolute; inset: 0; background: #070707 url("../assets/img/jungle-bg-desktop.webp") center / cover no-repeat; }
+/* phones / tall screens get the portrait artwork so it is never stretched */
+@media (max-aspect-ratio: 1/1) { .hero-marble { background-image: url("../assets/img/jungle-bg-mobile.webp"); } }
+/* the leaves are part of the hero artwork now, so the loose cut-outs are not needed here */
+.hero > .jungle { display: none; }
+.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 46% at 50% 48%, rgba(7, 7, 7, .62), rgba(7, 7, 7, .15) 70%, transparent), linear-gradient(180deg, rgba(11, 11, 11, .5), transparent 22%, transparent 78%, var(--bg)); }
 .hero-inner { position: relative; z-index: 2; text-align: center; max-width: 900px; width: 100%; }
 .eyebrow { margin: 0; color: var(--ivory); font-size: .74rem; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; }
 .rule-lux { width: min(560px, 90%); margin: 18px auto 22px; height: 14px; }
@@ -241,8 +247,8 @@ p { color: var(--muted); }
 
 /* luxury tropical jungle — leaf clusters cut from the client's mockup (transparent WebP) */
 .jungle { position: absolute; pointer-events: none; z-index: 1; background: center / contain no-repeat; }
-.jungle-l { --ar: 704 / 1344; background-image: url("../assets/img/jungle-left.webp"); background-position: left top; transform-origin: 0% 100%; }
-.jungle-r { --ar: 920 / 1344; background-image: url("../assets/img/jungle-right.webp"); background-position: right bottom; transform-origin: 100% 100%; }
+.jungle-l { --ar: 840 / 1411; background-image: url("../assets/img/jungle-left.webp"); background-position: left top; transform-origin: 0% 100%; }
+.jungle-r { --ar: 828 / 1411; background-image: url("../assets/img/jungle-right.webp"); background-position: right bottom; transform-origin: 100% 100%; }
 .hero .jungle { top: 0; height: calc(100% - 2px); aspect-ratio: var(--ar); max-width: 48%; }
 .hero .jungle-l { left: -6px; animation: jungle-sway 11s ease-in-out infinite; }
 .hero .jungle-r { right: -6px; animation: jungle-sway 13s ease-in-out -4s infinite reverse; }
