@@ -33,7 +33,7 @@
     const swap = () => {
       $$("[data-i18n]").forEach((el) => {
         const k = el.dataset.i18n;
-        el.innerHTML = lang === "es" && ES[k] != null ? ES[k] : enCache.get(el);
+        el.innerHTML = lang === "es" && ES[k] != null ? ES[k] : (enCache.get(el) ?? el.innerHTML);
       });
       $$("[data-i18n-ph]").forEach((el) => {
         const k = el.dataset.i18nPh;
@@ -134,7 +134,12 @@
 
   /* ---------------- ticker: duplicate for a seamless loop ---------------- */
   const track = $("#tickerTrack");
-  track.innerHTML += track.innerHTML;
+  // clone (not innerHTML +=) so the translated items keep their saved English text
+  [...track.children].forEach((n) => {
+    const c = n.cloneNode(true); c.setAttribute("aria-hidden", "true");
+    if (enCache.has(n)) enCache.set(c, enCache.get(n));
+    track.appendChild(c);
+  });
 
   /* ---------------- reveal on scroll ---------------- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => {
