@@ -187,9 +187,19 @@ p { color: var(--muted); }
 .gold-3d {
   position: relative; display: inline-block;
   font-family: var(--title); font-weight: 700; font-size: clamp(3.3rem, 11vw, 7.8rem); letter-spacing: .02em; text-transform: uppercase; line-height: 1;
-  /* base layer: crisp vector text + text-shadow glow (no filter = no blur) */
+  /* base layer: crisp vector text with a hard-edged bevel + extrusion only.
+     Big blurred text-shadows on text this size get rasterised in tiles by the
+     browser, which showed up as a blocky / smudged halo around the letters. */
   color: #5a3a0c;
-  text-shadow: 0 -1px 0 rgba(255, 246, 207, .55), 0 2px 0 #4f3008, 0 3px 0 #3a2306, 0 0 26px rgba(224, 160, 60, .55), 0 12px 30px rgba(0, 0, 0, .85);
+  text-shadow: 0 -1px 0 #f7dc9a, 0 1px 0 #6b4510, 0 2px 0 #4f3008, 0 3px 0 #3a2306, 0 4px 0 #2a1904;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+/* the warm glow now lives behind the title as a smooth gradient, not on the text */
+.hero-title { position: relative; isolation: isolate; }
+.hero-title::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 42%; width: 118%; height: 150%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(224, 160, 60, .22), rgba(224, 160, 60, .1) 45%, rgba(224, 160, 60, .03) 75%, transparent);
+  pointer-events: none;
 }
 /* gold gradient face sits exactly on top of the base text */
 .gold-3d::after, .gold-script::after {
@@ -202,7 +212,8 @@ p { color: var(--muted); }
 .gold-script {
   position: relative; display: inline-block; padding: 0 .2em;
   color: #5a3a0c;
-  text-shadow: 0 1px 0 #4f3008, 0 0 18px rgba(224, 160, 60, .55), 0 4px 10px rgba(0, 0, 0, .7);
+  text-shadow: 0 -1px 0 #f7dc9a, 0 1px 0 #4f3008, 0 2px 0 #2a1904;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 .swoosh { display: block; width: min(420px, 80%); height: 22px; margin: -8px auto 14px; filter: drop-shadow(0 0 8px rgba(255, 220, 120, .9)); }
 .hero-claim { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(1.55rem, 3.4vw, 2.5rem); line-height: 1.2; color: var(--ivory); margin: 0 0 12px; }
