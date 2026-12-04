@@ -149,8 +149,6 @@
   $$(".reveal").forEach(watch);
 
   /* ---------------- dynamic, language-aware blocks ---------------- */
-  let view = new Date(today.getFullYear(), today.getMonth(), 1);
-  const grid = $("#calGrid");
 
   function renderNext() {
     const next = upcoming(1)[0];
@@ -179,55 +177,8 @@
     $$(".wk", el).forEach((b) => b.addEventListener("click", () => openEvent(nights[+b.dataset.ev])));
   }
 
-  function renderMonth() {
-    $("#calMonth").textContent = `${UI.months[view.getMonth()]} ${view.getFullYear()}`;
-    $("#calDow").innerHTML = UI.dow.map((d) => `<span>${d}</span>`).join("");
-    const start = new Date(view); start.setDate(1 - view.getDay());
-    const cells = [], map = [];
-    for (let i = 0; i < 42; i++) {
-      const d = new Date(start); d.setDate(start.getDate() + i);
-      if (i >= 35 && d.getMonth() !== view.getMonth()) break;
-      const evs = eventsOn(d);
-      const out = d.getMonth() !== view.getMonth();
-      const cls = ["cal-cell", out && "out", keyOf(d) === todayKey && "today", !OPEN_DAYS.includes(d.getDay()) && !evs.length && "closed"].filter(Boolean).join(" ");
-      const chips = evs.map((e) => {
-        map.push(e);
-        const past = parseKey(e.date) < today;
-        return `<button class="cal-ev ${e.special ? "special" : ""} ${past ? "past" : ""}" data-i="${map.length - 1}" aria-label="${esc(e.title)}, ${fmtLong(d)}">${esc(e.title)}${e.theme ? `<small>${esc(e.theme)}</small>` : ""}</button>`;
-      }).join("");
-      cells.push(`<div class="${cls}"><span class="cal-num">${d.getDate()}</span>${chips}</div>`);
-    }
-    grid.innerHTML = cells.join("");
-    $$(".cal-ev", grid).forEach((b) => b.addEventListener("click", () => openEvent(map[+b.dataset.i])));
-    $$(".cal-cell", grid).forEach((c) => c.addEventListener("click", (ev) => {
-      if (ev.target.closest(".cal-ev")) return;
-      const b = $(".cal-ev", c); if (b && window.innerWidth <= 880) b.click();
-    }));
-  }
+  function renderDynamic() { renderNext(); renderWeekend(); }
 
-  function renderList() {
-    const items = upcoming(16);
-    $("#upList").innerHTML = items.length ? items.map((e, i) => {
-      const d = parseKey(e.date);
-      const djs = (e.djs || []).map((x) => x.name).join(" · ");
-      return `<li><button class="up-item" data-i="${i}">
-        <div class="up-date"><small>${UI.dow[d.getDay()]}</small><b>${d.getDate()}</b><small>${UI.months[d.getMonth()].slice(0, 3)}</small></div>
-        <div class="up-info"><h4>${esc(e.title)}</h4><p>${esc([e.theme, e.doors, djs].filter(Boolean).join(" · "))}</p></div>
-        <span class="up-arrow">›</span></button></li>`;
-    }).join("") : `<li><p>${UI.noneSoon}</p></li>`;
-    $$(".up-item").forEach((b) => b.addEventListener("click", () => openEvent(items[+b.dataset.i])));
-  }
-
-  function renderDynamic() { renderNext(); renderWeekend(); renderMonth(); renderList(); }
-
-  $("#calPrev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); renderMonth(); });
-  $("#calNext").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); renderMonth(); });
-  $$(".seg button").forEach((b) => b.addEventListener("click", () => {
-    $$(".seg button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    const list = b.dataset.view === "list";
-    $("#calMonthView").hidden = list; $("#calListView").hidden = !list;
-    $(".cal-nav").style.visibility = list ? "hidden" : "visible";
-  }));
 
   /* ---------------- modals (shared) ---------------- */
   let lastFocus = null;
@@ -403,6 +354,14 @@
   /* ---------------- event inquiry form ---------------- */
   const form = $("#contactForm");
   const CATS = { social: "Social Celebration", corporate: "Corporate Event", rental: "Exclusive Venue Rental" };
+  const inquiry = $("#inquiryModal");
+  function openInquiry() {
+    $("#formStatus").textContent = "";
+    if (links.classList.contains("open")) closeMenu();
+    if (inquiry.hidden) openModal(inquiry);
+  }
+  $$('a[href="#request"], [data-open-inquiry]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openInquiry(); }));
+  if (location.hash === "#request" || location.hash === "#inquiry") openInquiry();
   $$("a[data-type]").forEach((a) => a.addEventListener("click", () => {
     const v = CATS[a.dataset.type];
     if (v) { $("#typeSelect").value = v; $("#typeSelect").classList.remove("invalid"); }

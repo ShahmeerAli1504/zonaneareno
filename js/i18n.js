@@ -137,6 +137,8 @@ window.ZONA_ES = {
   "rq.hours": "El horario varía según el evento",
 
   "fm.title": "Solicitud de Evento",
+  "fm.ctaText": "Cuéntanos sobre tu celebración, evento corporativo o renta del local. Solo toma un par de minutos.",
+  "fm.openBtn": "Abrir el Formulario",
   "fm.contact": "Tus Datos",
   "fm.name": "Nombre completo",
   "fm.org": "Empresa u organización",

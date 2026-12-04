@@ -742,3 +742,9 @@ body.lang-swap [data-i18n] { opacity: 0; }
   .hero .jungle-l { left: -10%; }
   .hero .jungle-r { top: auto; bottom: 0; right: -8%; }
 }
+
+/* event inquiry: button on the page, form in a pop-up */
+.inquiry-cta { padding: clamp(24px, 3.5vw, 40px); border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel), #0c110f); display: grid; gap: 16px; align-self: center; }
+.inquiry-cta p { margin: 0; }
+.inquiry-card { max-width: 760px; }
+.inquiry-card .form { border: 0; background: transparent; padding-top: clamp(28px, 4vw, 44px); }

@@ -216,27 +216,8 @@
 
         <div class="weekend reveal" id="weekend"></div>
 
-        <div class="cal-shell reveal">
-          <div class="cal-bar">
-            <div class="cal-nav">
-              <button class="icon-btn" id="calPrev" aria-label="Previous month">‹</button>
-              <h3 id="calMonth"></h3>
-              <button class="icon-btn" id="calNext" aria-label="Next month">›</button>
-            </div>
-            <div class="seg" role="tablist" aria-label="Calendar view">
-              <button role="tab" aria-selected="true" data-view="month" class="on" data-i18n="ev.month">Month</button>
-              <button role="tab" aria-selected="false" data-view="list" data-i18n="ev.list">Upcoming</button>
-            </div>
-          </div>
-          <div class="cal-view" id="calMonthView">
-            <div class="cal-dow" id="calDow"></div>
-            <div class="cal-grid" id="calGrid"></div>
-          </div>
-          <div class="cal-view" id="calListView" hidden>
-            <ul class="up-list" id="upList"></ul>
-          </div>
-          <p class="cal-note" data-i18n="ev.note">Lineups are subject to change — follow <a href="https://www.instagram.com/zonaneareno/" target="_blank" rel="noopener">@zonaneareno</a> for the latest announcements. VIP tables are first come, first served.</p>
-        </div>
+        <p class="cal-note" data-i18n="ev.note">Lineups are subject to change — follow <a href="https://www.instagram.com/zonaneareno/" target="_blank" rel="noopener">@zonaneareno</a> for the latest announcements. VIP tables are first come, first served.</p>
+
       </div>
     </section>
 
@@ -266,10 +247,6 @@
             <h2 class="h2 h2-sm" data-i18n="menu.title">Cocktails, Shots &amp; <span class="foil">Bottle Service</span></h2>
             <p class="sec-sub" data-i18n="menu.sub">Tap a menu to open it.</p>
           </div>
-
-          <figure class="sign-frame reveal">
-            <img src="assets/img/zona-nea-sign.jpg" alt="Zona Nea Latin Lounge illuminated emerald and gold sign" width="1536" height="1024" loading="lazy" />
-          </figure>
 
           <div class="menu-cards">
             <article class="menu-card reveal">
@@ -410,81 +387,11 @@
           </ul>
         </div>
 
-        <form class="form reveal" id="contactForm" novalidate>
+        <div class="inquiry-cta reveal">
           <p class="form-title" data-i18n="fm.title">Event Inquiry</p>
-          <fieldset>
-            <legend data-i18n="fm.contact">Your Details</legend>
-            <div class="form-row">
-              <label><span data-i18n="fm.name">Full name</span><input name="name" required autocomplete="name" /></label>
-              <label><span><span data-i18n="fm.org">Company or organization</span> <em data-i18n="fm.optional">(optional)</em></span><input name="organization" autocomplete="organization" /></label>
-            </div>
-            <div class="form-row">
-              <label><span data-i18n="fm.phone">Phone number</span><input name="phone" type="tel" required autocomplete="tel" placeholder="(775) 000-0000" /></label>
-              <label><span data-i18n="fm.email">Email address</span><input name="email" type="email" required autocomplete="email" placeholder="you@email.com" /></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend data-i18n="fm.event">Your Event</legend>
-            <label><span data-i18n="fm.category">Event category</span>
-              <select name="category" id="typeSelect" required>
-                <option value="" data-i18n="fm.choose">Select a category</option>
-                <option value="Social Celebration" data-i18n="fm.cat1">Social Celebration</option>
-                <option value="Corporate Event" data-i18n="fm.cat2">Corporate Event</option>
-                <option value="Exclusive Venue Rental" data-i18n="fm.cat3">Exclusive Venue Rental</option>
-              </select>
-            </label>
-            <div class="form-row">
-              <label><span data-i18n="fm.date">Preferred event date</span><input name="date" type="date" required /></label>
-              <label><span><span data-i18n="fm.alt">Alternative date</span> <em data-i18n="fm.optional">(optional)</em></span><input name="altDate" type="date" /></label>
-            </div>
-            <div class="form-row">
-              <label><span data-i18n="fm.start">Requested start time</span><input name="startTime" type="time" required /></label>
-              <label><span data-i18n="fm.end">Requested end time</span><input name="endTime" type="time" required /></label>
-            </div>
-            <div class="form-row">
-              <label><span data-i18n="fm.guests">Estimated guest count</span><input name="guests" type="number" min="1" inputmode="numeric" required /></label>
-              <label><span data-i18n="fm.venue">Full or partial venue rental</span>
-                <select name="venue">
-                  <option value="Not applicable" data-i18n="fm.venue0">Not applicable</option>
-                  <option value="Full venue" data-i18n="fm.venue1">Full venue</option>
-                  <option value="Partial venue" data-i18n="fm.venue2">Partial venue</option>
-                  <option value="Not sure yet" data-i18n="fm.venue3">Not sure yet</option>
-                </select>
-              </label>
-            </div>
-            <label><span data-i18n="fm.budget">Estimated budget</span>
-              <select name="budget" required>
-                <option value="" data-i18n="fm.budget0">Select a range</option>
-                <option value="Under $1,000" data-i18n="fm.budget1">Under $1,000</option>
-                <option value="$1,000 – $2,500">$1,000 – $2,500</option>
-                <option value="$2,500 – $5,000">$2,500 – $5,000</option>
-                <option value="$5,000 – $10,000">$5,000 – $10,000</option>
-                <option value="$10,000+">$10,000+</option>
-                <option value="Not sure yet" data-i18n="fm.venue3">Not sure yet</option>
-              </select>
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend data-i18n="fm.services">Additional services requested</legend>
-            <div class="checks">
-              <label class="check"><input type="checkbox" name="services" value="DJ and entertainment" /> <span data-i18n="fm.s1">DJ and entertainment</span></label>
-              <label class="check"><input type="checkbox" name="services" value="Customized bar packages" /> <span data-i18n="fm.s2">Customized bar packages</span></label>
-              <label class="check"><input type="checkbox" name="services" value="Decorations and event setup" /> <span data-i18n="fm.s3">Decorations and event setup</span></label>
-              <label class="check"><input type="checkbox" name="services" value="Catering arrangements" /> <span data-i18n="fm.s4">Catering arrangements, subject to approval</span></label>
-              <label class="check"><input type="checkbox" name="services" value="Special lighting or branding" /> <span data-i18n="fm.s5">Special lighting or branding</span></label>
-              <label class="check"><input type="checkbox" name="services" value="Other requests" /> <span data-i18n="fm.s6">Other requests</span></label>
-            </div>
-          </fieldset>
-
-          <label><span data-i18n="fm.desc">Event description and special requests</span><textarea name="message" rows="4" required data-i18n-ph="fm.descPh" placeholder="Tell us about the occasion, the atmosphere you envision and any special requests."></textarea></label>
-          <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label class="check check-age"><input type="checkbox" name="age" required /> <span data-i18n="fm.age">I confirm that all attendees meet the applicable age requirements.</span></label>
-          <p class="disclaimer" data-i18n="fm.disclaimer">Submitting an event inquiry does not constitute a confirmed reservation, VIP table hold or venue rental agreement. All requests are subject to availability and management approval. Our team will contact you to discuss your event requirements and available options.</p>
-          <button class="btn btn-ghost btn-block" type="submit" id="formBtn" data-i18n="cta.request">Request an Event</button>
-          <p class="form-status" id="formStatus" role="status"></p>
-        </form>
+          <p data-i18n="fm.ctaText">Tell us about your celebration, corporate event or venue rental. It only takes a couple of minutes.</p>
+          <button type="button" class="btn btn-gold btn-block" data-open-inquiry data-i18n="fm.openBtn">Open the Inquiry Form</button>
+        </div>
       </div>
     </section>
 
@@ -614,6 +521,87 @@
       <figcaption id="mvCap"></figcaption>
     </figure>
     <button class="reel-nav next" id="mvNext" aria-label="Next menu">›</button>
+  </div>
+
+  <div class="modal" id="inquiryModal" role="dialog" aria-modal="true" aria-label="Event inquiry form" hidden>
+    <div class="modal-card inquiry-card">
+      <button class="modal-x" data-close aria-label="Close">&times;</button>
+          <form class="form" id="contactForm" novalidate>
+            <p class="form-title" data-i18n="fm.title">Event Inquiry</p>
+            <fieldset>
+              <legend data-i18n="fm.contact">Your Details</legend>
+              <div class="form-row">
+                <label><span data-i18n="fm.name">Full name</span><input name="name" required autocomplete="name" /></label>
+                <label><span><span data-i18n="fm.org">Company or organization</span> <em data-i18n="fm.optional">(optional)</em></span><input name="organization" autocomplete="organization" /></label>
+              </div>
+              <div class="form-row">
+                <label><span data-i18n="fm.phone">Phone number</span><input name="phone" type="tel" required autocomplete="tel" placeholder="(775) 000-0000" /></label>
+                <label><span data-i18n="fm.email">Email address</span><input name="email" type="email" required autocomplete="email" placeholder="you@email.com" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend data-i18n="fm.event">Your Event</legend>
+              <label><span data-i18n="fm.category">Event category</span>
+                <select name="category" id="typeSelect" required>
+                  <option value="" data-i18n="fm.choose">Select a category</option>
+                  <option value="Social Celebration" data-i18n="fm.cat1">Social Celebration</option>
+                  <option value="Corporate Event" data-i18n="fm.cat2">Corporate Event</option>
+                  <option value="Exclusive Venue Rental" data-i18n="fm.cat3">Exclusive Venue Rental</option>
+                </select>
+              </label>
+              <div class="form-row">
+                <label><span data-i18n="fm.date">Preferred event date</span><input name="date" type="date" required /></label>
+                <label><span><span data-i18n="fm.alt">Alternative date</span> <em data-i18n="fm.optional">(optional)</em></span><input name="altDate" type="date" /></label>
+              </div>
+              <div class="form-row">
+                <label><span data-i18n="fm.start">Requested start time</span><input name="startTime" type="time" required /></label>
+                <label><span data-i18n="fm.end">Requested end time</span><input name="endTime" type="time" required /></label>
+              </div>
+              <div class="form-row">
+                <label><span data-i18n="fm.guests">Estimated guest count</span><input name="guests" type="number" min="1" inputmode="numeric" required /></label>
+                <label><span data-i18n="fm.venue">Full or partial venue rental</span>
+                  <select name="venue">
+                    <option value="Not applicable" data-i18n="fm.venue0">Not applicable</option>
+                    <option value="Full venue" data-i18n="fm.venue1">Full venue</option>
+                    <option value="Partial venue" data-i18n="fm.venue2">Partial venue</option>
+                    <option value="Not sure yet" data-i18n="fm.venue3">Not sure yet</option>
+                  </select>
+                </label>
+              </div>
+              <label><span data-i18n="fm.budget">Estimated budget</span>
+                <select name="budget" required>
+                  <option value="" data-i18n="fm.budget0">Select a range</option>
+                  <option value="Under $1,000" data-i18n="fm.budget1">Under $1,000</option>
+                  <option value="$1,000 – $2,500">$1,000 – $2,500</option>
+                  <option value="$2,500 – $5,000">$2,500 – $5,000</option>
+                  <option value="$5,000 – $10,000">$5,000 – $10,000</option>
+                  <option value="$10,000+">$10,000+</option>
+                  <option value="Not sure yet" data-i18n="fm.venue3">Not sure yet</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend data-i18n="fm.services">Additional services requested</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="services" value="DJ and entertainment" /> <span data-i18n="fm.s1">DJ and entertainment</span></label>
+                <label class="check"><input type="checkbox" name="services" value="Customized bar packages" /> <span data-i18n="fm.s2">Customized bar packages</span></label>
+                <label class="check"><input type="checkbox" name="services" value="Decorations and event setup" /> <span data-i18n="fm.s3">Decorations and event setup</span></label>
+                <label class="check"><input type="checkbox" name="services" value="Catering arrangements" /> <span data-i18n="fm.s4">Catering arrangements, subject to approval</span></label>
+                <label class="check"><input type="checkbox" name="services" value="Special lighting or branding" /> <span data-i18n="fm.s5">Special lighting or branding</span></label>
+                <label class="check"><input type="checkbox" name="services" value="Other requests" /> <span data-i18n="fm.s6">Other requests</span></label>
+              </div>
+            </fieldset>
+
+            <label><span data-i18n="fm.desc">Event description and special requests</span><textarea name="message" rows="4" required data-i18n-ph="fm.descPh" placeholder="Tell us about the occasion, the atmosphere you envision and any special requests."></textarea></label>
+            <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="check check-age"><input type="checkbox" name="age" required /> <span data-i18n="fm.age">I confirm that all attendees meet the applicable age requirements.</span></label>
+            <p class="disclaimer" data-i18n="fm.disclaimer">Submitting an event inquiry does not constitute a confirmed reservation, VIP table hold or venue rental agreement. All requests are subject to availability and management approval. Our team will contact you to discuss your event requirements and available options.</p>
+            <button class="btn btn-ghost btn-block" type="submit" id="formBtn" data-i18n="cta.request">Request an Event</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+    </div>
   </div>
 
   <script src="js/data/events.js?v=20261203"></script>
