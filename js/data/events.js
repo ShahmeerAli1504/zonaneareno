@@ -85,6 +85,36 @@ window.ZONA_EVENTS = [
     sound: "Reggaetón · Dancehall · Afrobeats · Hip-Hop · R&B · Reggae · Dembow",
     desc: "Caribbean Vibes is taking over Thursdays! Bring your crew, bring the vibes, and let's make Thursday the new Friday. One love. 🇯🇲🇨🇴🇵🇦",
     featured: true
+  },
+  {
+    date: "2026-12-04",
+    title: "Usted Está Aquí",
+    theme: "Christmas Night",
+    djs: [{ name: "DJ La Firma" }],
+    doors: "4PM – 5AM",
+    flyer: "assets/img/usted-esta-aqui.jpg",
+    desc: "Diciembre llegó a Zona Nea. Usted está aquí — the holiday season starts on the dance floor.",
+    featured: true
+  },
+  {
+    date: "2026-12-05",
+    title: "Noche de Chicas",
+    theme: "Girls' Night",
+    djs: [{ name: "DJ BB Cora" }],
+    doors: "4PM – 5AM",
+    flyer: "assets/img/noche-de-chicas.jpg",
+    desc: "Llama a tus amigas — Saturday is Noche de Chicas with DJ BB Cora on the decks.",
+    featured: true
+  },
+  {
+    date: "2026-12-06",
+    title: "Diva",
+    theme: "Diva Night",
+    djs: [{ name: "DJ La Firma" }],
+    doors: "4PM – 5AM",
+    flyer: "assets/img/diva.jpg",
+    desc: "Close the weekend like a diva. Music by DJ La Firma.",
+    featured: true
   }
 
   /* ---- ADD NEW NIGHTS BELOW (copy this template) ----
