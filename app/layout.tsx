@@ -2,12 +2,21 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./legacy.css";
 import { buildJsonLd, jsonLdString } from "@/lib/jsonld";
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const SHARE_TITLE = "Zona Nea Latin Lounge · Beyond Nightlife. An Experience.";
+// Kept short so iMessage/WhatsApp show it in full instead of cutting it off with "…".
+const SHARE_TITLE = "Zona Nea Latin Lounge · Downtown Reno";
 const SHARE_DESCRIPTION =
-  "Latin rhythms. Signature cocktails. Premium bottle service. Unforgettable nights — plus private celebrations, corporate events and venue rentals in downtown Reno.";
-const SHARE_IMAGE = { url: OG_IMAGE, alt: "The marquee entrance of Zona Nea Latin Lounge in downtown Reno" };
+  "Beyond Nightlife. An Experience. Latin rhythms, signature cocktails, premium bottle service and private events in downtown Reno.";
+// Landscape 1200×630 so link previews render as a full-width card instead of a small cropped square.
+// Bump the ?v= when the image changes — iMessage and others cache previews by URL.
+const SHARE_IMAGE = {
+  url: "/assets/img/og-share.jpg?v=1",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Zona Nea Latin Lounge glowing gold-and-green sign"
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
