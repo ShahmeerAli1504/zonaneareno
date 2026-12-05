@@ -1,0 +1,20 @@
+/* Tailwind v4 — theme + utilities only.
+   Preflight is intentionally left out so the original Zona Nea stylesheet
+   (legacy.css, imported unlayered after this file) renders exactly as before.
+   Brand tokens are exposed to Tailwind so new UI can use e.g. bg-onyx, text-gold. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-onyx: #0b0b0b;
+  --color-deep: #102e25;
+  --color-emerald: #008c50;
+  --color-gold: #d4af37;
+  --color-gold-hi: #fff4c2;
+  --color-ivory: #f3eadf;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-serif: "Cinzel", "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Pinyon Script", cursive;
+}

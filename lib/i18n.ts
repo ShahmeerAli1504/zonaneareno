@@ -1,11 +1,11 @@
 /* ==========================================================================
    ZONA NEA — English / Spanish
-   English lives in index.html. This file holds the Spanish version of every
+   English lives in the components (children of <T k="...">). This file holds the Spanish version of every
    element marked data-i18n="key" (and data-i18n-ph for placeholders), plus
-   the short phrases main.js builds on the fly (calendar, pop-ups, form).
-   To change a Spanish line, edit it here. To change English, edit index.html.
+   the short phrases the components build on the fly (calendar, pop-ups, form).
+   To change a Spanish line, edit it here. To change English, edit the component.
    ========================================================================== */
-window.ZONA_ES = {
+export const ES: Record<string, string> = {
   "age.title": "Bienvenidos",
   "age.q": "Debes tener <strong>21 años o más</strong> para entrar a este sitio.",
   "age.yes": "Tengo 21 años o más · Entrar",
@@ -195,8 +195,8 @@ window.ZONA_ES = {
   "ft.resp": "Solo mayores de 21. Por favor, bebe con responsabilidad."
 };
 
-/* Phrases built by main.js */
-window.ZONA_UI = {
+/* Phrases built in code (events, pop-ups, form) */
+export const UI_ALL = {
   en: {
     months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -232,3 +232,6 @@ window.ZONA_UI = {
     viewMenu: "Ver Menú"
   }
 };
+
+export type Lang = "en" | "es";
+export type UIStrings = (typeof UI_ALL)["en"];

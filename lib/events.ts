@@ -3,14 +3,14 @@
    --------------------------------------------------------------------------
    HOW TO ADD A NIGHT:
    Copy one block inside ZONA_EVENTS, paste it, change the details, save,
-   commit to GitHub — Vercel redeploys automatically.
+   commit to GitHub (lib/events.ts) — Vercel redeploys automatically.
 
    date      "YYYY-MM-DD" (required)
    title     Name of the night (required)
    theme     Short theme tag shown on the calendar (e.g. "Caribbean", "Jungle")
    djs       List of DJs. Use { name, ig } — ig is their Instagram handle
    doors     Time text, e.g. "5PM – 5AM"
-   flyer     Path to a flyer image in assets/img/ (optional)
+   flyer     Path to a flyer image in public/assets/img/ (optional)
    dress     Dress code / costume note (optional)
    sound     Music styles for the night (optional)
    promo     Drink / bottle special (optional)
@@ -18,14 +18,21 @@
    featured  true = highlighted as the big "This Weekend" card
    ========================================================================== */
 
-window.ZONA_EVENTS = [
+export type Dj = { name: string; ig?: string };
+export type ZonaEvent = {
+  date: string; title: string; theme?: string; djs?: Dj[]; doors?: string; flyer?: string;
+  dress?: string; sound?: string; promo?: string; desc?: string; featured?: boolean;
+};
+export type WeeklyNight = Omit<ZonaEvent, "date"> & { day: number };
+
+export const EVENTS: ZonaEvent[] = [
   {
     date: "2026-10-10",
     title: "La Maldición del Faraón",
     theme: "Egyptian Night",
     djs: [{ name: "DJ Acme", ig: "itsdjacme" }, { name: "DJ Disco Lazer", ig: "djdiscolazer" }],
     doors: "4PM – 6AM",
-    flyer: "assets/img/faraon.jpg",
+    flyer: "/assets/img/faraon.jpg",
     desc: "La maldición se apodera de Zona Nea. Una noche de misterio, música y perreo intenso hasta el amanecer."
   },
   {
@@ -34,7 +41,7 @@ window.ZONA_EVENTS = [
     theme: "La Casa del Perreo",
     djs: [{ name: "DJ La Firma" }, { name: "Santi", ig: "alotlikesanti" }],
     doors: "4PM – 4AM",
-    flyer: "assets/img/jueves-bebiembre.jpg",
+    flyer: "/assets/img/jueves-bebiembre.jpg",
     desc: "¿Ya tienes planes para este fincho? Donde el perreo no para y la rumba se prende."
   },
   {
@@ -43,7 +50,7 @@ window.ZONA_EVENTS = [
     theme: "La Casa del Perreo",
     djs: [{ name: "DJ Leo", ig: "djleo1994" }],
     doors: "4PM – 4AM",
-    flyer: "assets/img/que-onda-perdida.jpg",
+    flyer: "/assets/img/que-onda-perdida.jpg",
     desc: "La rumba se prende y la noche se pone buena."
   },
   {
@@ -52,7 +59,7 @@ window.ZONA_EVENTS = [
     theme: "La Casa del Perreo",
     djs: [{ name: "DJ Young B", ig: "youngb_22official" }],
     doors: "4PM – 4AM",
-    flyer: "assets/img/ohnana.jpg",
+    flyer: "/assets/img/ohnana.jpg",
     desc: "Full house, crazy mixes and energy at an all-time high."
   },
   {
@@ -61,7 +68,7 @@ window.ZONA_EVENTS = [
     theme: "La Casa del Perreo",
     djs: [{ name: "DJ La Firma" }, { name: "Santi", ig: "alotlikesanti" }],
     doors: "4PM – 4AM",
-    flyer: "assets/img/tqm.jpg",
+    flyer: "/assets/img/tqm.jpg",
     desc: "Porque lo que pasa en ZONA… se queda en ZONA."
   },
   {
@@ -70,7 +77,7 @@ window.ZONA_EVENTS = [
     theme: "Wednesday Before Thanksgiving",
     djs: [{ name: "DJ La Firma" }],
     doors: "4PM – 4AM",
-    flyer: "assets/img/thanksgiving-eve.jpg",
+    flyer: "/assets/img/thanksgiving-eve.jpg",
     promo: "$50 USD off every bottle",
     desc: "The day before Thanksgiving — everyone's favorite night to go out. Zona Nea is bringing the best pre-Thanksgiving party in Reno. $50 USD descuento en todas las botellas. VIP tables are first come, first served.",
     featured: true
@@ -81,7 +88,7 @@ window.ZONA_EVENTS = [
     theme: "Caribbean & Latin Night",
     djs: [{ name: "DJ Young B", ig: "youngb_22official" }, { name: "DJ D-Rav" }, { name: "DJ La Firma" }, { name: "DJ Carl" }, { name: "Wett" }],
     doors: "9PM – 2AM",
-    flyer: "assets/img/caribbean-vibes.jpg",
+    flyer: "/assets/img/caribbean-vibes.jpg",
     sound: "Reggaetón · Dancehall · Afrobeats · Hip-Hop · R&B · Reggae · Dembow",
     desc: "Caribbean Vibes is taking over Thursdays! Bring your crew, bring the vibes, and let's make Thursday the new Friday. One love. 🇯🇲🇨🇴🇵🇦",
     featured: true
@@ -92,7 +99,7 @@ window.ZONA_EVENTS = [
     theme: "Christmas Night",
     djs: [{ name: "DJ La Firma" }],
     doors: "4PM – 5AM",
-    flyer: "assets/img/usted-esta-aqui.jpg",
+    flyer: "/assets/img/usted-esta-aqui.jpg",
     desc: "Diciembre llegó a Zona Nea. Usted está aquí — the holiday season starts on the dance floor.",
     featured: true
   },
@@ -102,7 +109,7 @@ window.ZONA_EVENTS = [
     theme: "Girls' Night",
     djs: [{ name: "DJ BB Cora" }],
     doors: "4PM – 5AM",
-    flyer: "assets/img/noche-de-chicas.jpg",
+    flyer: "/assets/img/noche-de-chicas.jpg",
     desc: "Llama a tus amigas — Saturday is Noche de Chicas with DJ BB Cora on the decks.",
     featured: true
   },
@@ -112,7 +119,7 @@ window.ZONA_EVENTS = [
     theme: "Diva Night",
     djs: [{ name: "DJ La Firma" }],
     doors: "4PM – 5AM",
-    flyer: "assets/img/diva.jpg",
+    flyer: "/assets/img/diva.jpg",
     desc: "Close the weekend like a diva. Music by DJ La Firma.",
     featured: true
   }
@@ -124,7 +131,7 @@ window.ZONA_EVENTS = [
     theme: "Theme",
     djs: [{ name: "DJ Name", ig: "instagram_handle" }],
     doors: "Doors 5PM – 5AM",
-    flyer: "assets/img/your-flyer.jpg",
+    flyer: "/assets/img/your-flyer.jpg",
     dress: "Dress code",
     desc: "Short description.",
     featured: true
@@ -137,7 +144,7 @@ window.ZONA_EVENTS = [
    special event above. Day numbers: 0 = Sun, 4 = Thu, 5 = Fri, 6 = Sat.
    Delete or rename any of these as the real weekly lineup is confirmed.
    -------------------------------------------------------------------------- */
-window.ZONA_WEEKLY = [
+export const WEEKLY: WeeklyNight[] = [
   { day: 4, title: "Jueves Latino", theme: "Latin Hits", doors: "4PM – 4AM", desc: "Reggaetón, salsa & bachata to kick off the weekend." },
   { day: 5, title: "Viernes de Perreo", theme: "Reggaetón", doors: "4PM – 4AM", desc: "La Casa del Perreo at full volume." },
   { day: 6, title: "Jungle Saturdays", theme: "Jungle Night", doors: "4PM – 4AM", dress: "Best jungle outfit 🌴🐆", desc: "Reno's wildest jungle night. Come dressed in your best jungle look.", djs: [{ name: "Deni", ig: "deni_cl_23" }, { name: "Santi", ig: "alotlikesanti" }] },

@@ -115,7 +115,7 @@ p { color: var(--muted); }
 /* ---------- age gate ---------- */
 .age-gate {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; overflow: hidden;
-  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(7, 7, 7, .55), rgba(7, 7, 7, .1) 80%), #070707 url("../assets/img/hero-base-desktop.webp?v=20261203c") center / cover no-repeat;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(7, 7, 7, .55), rgba(7, 7, 7, .1) 80%), #070707 url("/assets/img/hero-base-desktop.webp?v=20261203c") center / cover no-repeat;
   animation: fade .6s both;
 }
 .age-card {
@@ -126,7 +126,7 @@ p { color: var(--muted); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .age-lang { position: absolute; top: 14px; right: 14px; }
-@media (max-aspect-ratio: 1/1) { .age-gate { background-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(7, 7, 7, .55), rgba(7, 7, 7, .1) 80%), url("../assets/img/hero-base-mobile.webp?v=20261203c"); } }
+@media (max-aspect-ratio: 1/1) { .age-gate { background-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(7, 7, 7, .55), rgba(7, 7, 7, .1) 80%), url("/assets/img/hero-base-mobile.webp?v=20261203c"); } }
 .age-gate > .jungle { display: none; }
 /* vector logo (inline SVG) — stays sharp at any size or zoom; no CSS filter, which would rasterize it */
 .age-logo { width: min(340px, 92%); height: auto; aspect-ratio: 1280 / 600; margin: 0 auto 12px; display: block; overflow: visible; }
@@ -172,18 +172,18 @@ p { color: var(--muted); }
 
 /* ---------- hero: black marble, glossy palms, shiny gold ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 120px 20px 90px; background: var(--onyx); }
-.hero-marble { position: absolute; inset: 0; background: #070707 url("../assets/img/hero-base-desktop.webp?v=20261203c") center / cover no-repeat; }
+.hero-marble { position: absolute; inset: 0; background: #070707 url("/assets/img/hero-base-desktop.webp?v=20261203c") center / cover no-repeat; }
 /* phones / tall screens get the portrait artwork so it is never stretched */
-@media (max-aspect-ratio: 1/1) { .hero-marble { background-image: url("../assets/img/hero-base-mobile.webp?v=20261203c"); } }
+@media (max-aspect-ratio: 1/1) { .hero-marble { background-image: url("/assets/img/hero-base-mobile.webp?v=20261203c"); } }
 /* swaying leaves: same size/position as the marble so they line up exactly with their shadows */
 .leaf-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: center / cover no-repeat; will-change: transform; }
 .age-gate { isolation: isolate; }
 .age-gate > .leaf-layer { z-index: -1; }
-.leaf-l { background-image: url("../assets/img/hero-leaves-l-desktop.webp?v=20261203c"); transform-origin: 0% 55%; animation: leaf-sway-l 9s ease-in-out infinite; }
-.leaf-r { background-image: url("../assets/img/hero-leaves-r-desktop.webp?v=20261203c"); transform-origin: 100% 60%; animation: leaf-sway-r 11s ease-in-out -3s infinite; }
+.leaf-l { background-image: url("/assets/img/hero-leaves-l-desktop.webp?v=20261203c"); transform-origin: 0% 55%; animation: leaf-sway-l 9s ease-in-out infinite; }
+.leaf-r { background-image: url("/assets/img/hero-leaves-r-desktop.webp?v=20261203c"); transform-origin: 100% 60%; animation: leaf-sway-r 11s ease-in-out -3s infinite; }
 @media (max-aspect-ratio: 1/1) {
-  .leaf-l { background-image: url("../assets/img/hero-leaves-l-mobile.webp?v=20261203c"); }
-  .leaf-r { background-image: url("../assets/img/hero-leaves-r-mobile.webp?v=20261203c"); }
+  .leaf-l { background-image: url("/assets/img/hero-leaves-l-mobile.webp?v=20261203c"); }
+  .leaf-r { background-image: url("/assets/img/hero-leaves-r-mobile.webp?v=20261203c"); }
 }
 @keyframes leaf-sway-l {
   0%, 100% { transform: rotate(0deg) translate(0, 0); }
@@ -243,7 +243,7 @@ p { color: var(--muted); }
 
 /* luxe hero buttons with Greek-key corners */
 .btn-lux { position: relative; min-width: 330px; min-height: 64px; padding: 18px 64px; font-size: .86rem; letter-spacing: .2em; border-radius: 3px; }
-.btn-lux::before, .btn-lux::after { content: ""; position: absolute; top: 50%; translate: 0 -50%; width: 26px; height: 26px; background: url("../assets/img/key-corner.svg") center / contain no-repeat; }
+.btn-lux::before, .btn-lux::after { content: ""; position: absolute; top: 50%; translate: 0 -50%; width: 26px; height: 26px; background: url("/assets/img/key-corner.svg") center / contain no-repeat; }
 .btn-lux::before { left: 14px; }
 .btn-lux::after { right: 14px; transform: scaleX(-1); }
 .btn-lux-gold {
@@ -278,8 +278,8 @@ p { color: var(--muted); }
 
 /* luxury tropical jungle — leaf clusters cut from the client's mockup (transparent WebP) */
 .jungle { position: absolute; pointer-events: none; z-index: 1; background: center / contain no-repeat; }
-.jungle-l { --ar: 840 / 1411; background-image: url("../assets/img/jungle-left.webp?v=20261203"); background-position: left top; transform-origin: 0% 100%; }
-.jungle-r { --ar: 828 / 1411; background-image: url("../assets/img/jungle-right.webp?v=20261203"); background-position: right bottom; transform-origin: 100% 100%; }
+.jungle-l { --ar: 840 / 1411; background-image: url("/assets/img/jungle-left.webp?v=20261203"); background-position: left top; transform-origin: 0% 100%; }
+.jungle-r { --ar: 828 / 1411; background-image: url("/assets/img/jungle-right.webp?v=20261203"); background-position: right bottom; transform-origin: 100% 100%; }
 .hero .jungle { top: 0; height: calc(100% - 2px); aspect-ratio: var(--ar); max-width: 48%; }
 .hero .jungle-l { left: -6px; animation: jungle-sway 11s ease-in-out infinite; }
 .hero .jungle-r { right: -6px; animation: jungle-sway 13s ease-in-out -4s infinite reverse; }
@@ -644,7 +644,7 @@ body.lang-swap [data-i18n] { opacity: 0; }
     background: rgba(11, 11, 11, .97); backdrop-filter: blur(14px); overflow-y: auto;
     opacity: 0; pointer-events: none; transition: opacity .4s;
   }
-  .nav-links::before { content: ""; position: absolute; right: -140px; bottom: -120px; width: 440px; aspect-ratio: 1; background: url("../assets/img/jungle-right.webp?v=20261203") right bottom / contain no-repeat; opacity: .45; pointer-events: none; }
+  .nav-links::before { content: ""; position: absolute; right: -140px; bottom: -120px; width: 440px; aspect-ratio: 1; background: url("/assets/img/jungle-right.webp?v=20261203") right bottom / contain no-repeat; opacity: .45; pointer-events: none; }
   .nav-links.open { opacity: 1; pointer-events: auto; }
   .nav-links a:not(.btn) { font-family: var(--display); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
   .nav-links .nav-cta { margin-top: 10px; padding: 15px 30px; font-size: .78rem; }
