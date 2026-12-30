@@ -103,7 +103,6 @@ export function Events() {
                     <span className="wk-day">{ui.dowLong[d.getDay()]}</span>
                     <div className="wk-date">{ui.months[d.getMonth()].slice(0, 3)} {d.getDate()}</div>
                     <h4>{e.title}</h4>
-                    <p>{e.doors || ""}</p>
                     {e.theme && <span className="wk-theme">{e.theme}</span>}
                   </button>
                 );

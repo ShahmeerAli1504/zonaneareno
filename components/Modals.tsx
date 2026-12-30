@@ -45,6 +45,22 @@ function Modal({ kind, id, label, labelledBy, onStep, children }: {
 const X = () => <button className="modal-x" data-close aria-label="Close">&times;</button>;
 
 /* ---------------- event details ---------------- */
+/** The night's poster; nights with several posters get a row of thumbnails to switch between them. */
+function Posters({ srcs, title }: { srcs: string[]; title: string }) {
+  const [i, setI] = useState(0);
+  if (srcs.length === 1) return <img className="ev-flyer" src={srcs[0]} alt={`${title} flyer`} />;
+  return (
+    <div className="ev-posters">
+      <img className="ev-flyer" src={srcs[i]} alt={`${title} flyer ${i + 1} of ${srcs.length}`} />
+      <div className="ev-thumbs">
+        {srcs.map((s, n) => (
+          <button key={s} type="button" aria-label={`Flyer ${n + 1}`} aria-pressed={n === i} onClick={() => setI(n)}><img src={s} alt="" /></button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function EventModal() {
   const { modal, lang, ui } = useSite();
   const e = modal?.kind === "event" ? modal.event : null;
@@ -67,7 +83,7 @@ function EventModal() {
     ] as [string, ReactNode][]).filter((r) => r[1]);
     body = (
       <>
-        {e.flyer && <img className="ev-flyer" src={e.flyer} alt={`${e.title} flyer`} />}
+        {e.flyer && <Posters key={e.date + e.title} srcs={[e.flyer, ...(e.moreFlyers || [])]} title={e.title} />}
         <div className="ev-body">
           <p className="kicker">{past ? ui.pastNight : e.special ? ui.specialEvent : ui.weeklyNight}</p>
           <h3 id="evTitle">{e.title}</h3>

@@ -4,7 +4,7 @@ import { abs, OG_IMAGE, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // one-page site: the home page, with its key images so Google Images can index them
-  const flyers = EVENTS.map((e) => e.flyer).filter((f): f is string => !!f);
+  const flyers = EVENTS.flatMap((e) => [e.flyer, ...(e.moreFlyers || [])]).filter((f): f is string => !!f);
   return [
     {
       url: SITE_URL,

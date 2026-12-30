@@ -11,6 +11,7 @@
    djs       List of DJs. Use { name, ig } — ig is their Instagram handle
    doors     Time text, e.g. "5PM – 5AM"
    flyer     Path to a flyer image in public/assets/img/ (optional)
+   moreFlyers  Extra posters for the same night, shown as thumbnails (optional)
    dress     Dress code / costume note (optional)
    sound     Music styles for the night (optional)
    promo     Drink / bottle special (optional)
@@ -20,7 +21,7 @@
 
 export type Dj = { name: string; ig?: string };
 export type ZonaEvent = {
-  date: string; title: string; theme?: string; djs?: Dj[]; doors?: string; flyer?: string;
+  date: string; title: string; theme?: string; djs?: Dj[]; doors?: string; flyer?: string; moreFlyers?: string[];
   dress?: string; sound?: string; promo?: string; desc?: string; featured?: boolean;
 };
 export type WeeklyNight = Omit<ZonaEvent, "date"> & { day: number };
@@ -121,6 +122,28 @@ export const EVENTS: ZonaEvent[] = [
     doors: "4PM – 5AM",
     flyer: "/assets/img/diva.jpg",
     desc: "Close the weekend like a diva. Music by DJ La Firma.",
+    featured: true
+  },
+  {
+    date: "2026-12-31",
+    title: "New Year 2027",
+    theme: "New Year's Eve",
+    djs: [{ name: "DJ Leo", ig: "djleo1994" }, { name: "DJ La Firma" }],
+    doors: "4PM – 5AM",
+    flyer: "/assets/img/new-year-2027.jpg",
+    moreFlyers: ["/assets/img/new-year-save-the-date.jpg", "/assets/img/new-year-details.jpg"],
+    promo: "Mujeres free hasta las 11PM · Hombres $10 después de las 10PM",
+    desc: "Rifas, concursos y show de medianoche para recibir el año. Welcome 2027 at Zona Nea.",
+    featured: true
+  },
+  {
+    date: "2027-01-01",
+    title: "La Primera del Año",
+    theme: "New Year's Day",
+    djs: [{ name: "DJ Leo", ig: "djleo1994" }],
+    doors: "4PM – 5AM",
+    flyer: "/assets/img/la-primera-del-ano.jpg",
+    desc: "La primera fiesta del 2027. Start the year on the dance floor with DJ Leo.",
     featured: true
   }
 

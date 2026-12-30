@@ -733,7 +733,14 @@ body.lang-swap [data-i18n] { opacity: 0; }
   .ev-card:has(.ev-flyer) { max-width: 980px; }
   .ev-card:has(.ev-flyer) #evBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .ev-card:has(.ev-flyer) .ev-flyer { max-height: calc(100svh - 34px); object-fit: contain; background: #000; }
+  .ev-card .ev-posters .ev-flyer { max-height: calc(100svh - 146px); }
 }
+/* several posters for one night: thumbnails under the main one */
+.ev-posters { background: #000; }
+.ev-thumbs { display: flex; justify-content: center; gap: 10px; padding: 12px; }
+.ev-thumbs button { width: 50px; height: 88px; padding: 0; border: 1px solid var(--line); background: none; opacity: .55; cursor: pointer; transition: opacity .2s, border-color .2s; }
+.ev-thumbs button:hover, .ev-thumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--gold); }
+.ev-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cat .btn { letter-spacing: .14em; }
 
 /* tablet: slimmer jungle so the copy stays clear */
